@@ -28,7 +28,7 @@ export default function Footer() {
             </a>
             <span>
               <MapPin size={15} />
-              Chennai, Tamil Nadu
+              Chennai, Tamil Nadu, India
             </span>
           </div>
         </div>

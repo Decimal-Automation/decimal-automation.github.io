@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
+
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
@@ -10,11 +11,26 @@ import Offerings from "./pages/Offerings";
 import Contact from "./pages/Contact";
 import Preloader from "./components/Preloader";
 
+function ScrollToTop() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "smooth",
+    });
+  }, [pathname]);
+
+  return null;
+}
+
 function MotionEffects() {
   const location = useLocation();
 
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return;
+
     document.body.classList.add("motion-enabled");
 
     const groups = [
@@ -72,14 +88,14 @@ function MotionEffects() {
   return null;
 }
 
-
-
 export default function App() {
   return (
     <>
       <Preloader />
+      <ScrollToTop />
       <Navbar />
       <MotionEffects />
+
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/services" element={<Services />} />
@@ -89,6 +105,7 @@ export default function App() {
         <Route path="/contact" element={<Contact />} />
         <Route path="*" element={<Home />} />
       </Routes>
+
       <Footer />
     </>
   );
