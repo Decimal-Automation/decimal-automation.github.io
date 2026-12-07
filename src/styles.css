@@ -1376,3 +1376,123 @@ body{
     font-size: 11px;
   }
 }
+
+/* Offerings cards */
+.offerings-page-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 42px;
+}
+
+.offering-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 245px;
+  padding: 28px;
+  overflow: hidden;
+  border: 1px solid rgba(48, 40, 216, 0.10);
+  border-radius: 20px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.96),
+    rgba(245, 245, 251, 0.82)
+  );
+  box-shadow: 0 8px 30px rgba(31, 29, 100, 0.045);
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.offering-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(48, 40, 216, 0.30);
+  box-shadow: 0 18px 42px rgba(48, 40, 216, 0.11);
+}
+
+.offering-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.offering-icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  color: #3028d8;
+  border: 1px solid rgba(48, 40, 216, 0.13);
+  border-radius: 15px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.95),
+    rgba(230, 229, 255, 0.8)
+  );
+  transition: 0.35s ease;
+}
+
+.offering-card:hover .offering-icon {
+  color: white;
+  background: #3028d8;
+  transform: rotate(-5deg);
+}
+
+.offering-number {
+  color: rgba(33, 29, 169, 0.42);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.offering-card h3 {
+  margin: 0 0 12px;
+  color: #171747;
+  font-size: 19px;
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+.offering-card p {
+  margin: 0;
+  color: #696981;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.offering-card-line {
+  width: 38px;
+  height: 3px;
+  margin-top: auto;
+  padding-top: 0;
+  background: #3028d8;
+  border-radius: 10px;
+  opacity: 0.65;
+  transition: width 0.35s ease;
+}
+
+.offering-card:hover .offering-card-line {
+  width: 75px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .offerings-page-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .offerings-page-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .offering-card {
+    min-height: 215px;
+    padding: 23px;
+  }
+}

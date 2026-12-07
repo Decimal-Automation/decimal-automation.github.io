@@ -1,39 +1,43 @@
 import { useState } from "react";
 import { Mail, MapPin, Phone, ArrowUpRight } from "lucide-react";
 
+const ACCESS_KEY = "5e4a1dcc-28f1-4df6-99c1-764ba1579418";
+
 export default function Contact() {
-  const [status, setStatus] = useState("idle"); // "idle" | "submitting" | "success" | "error"
+  const [status, setStatus] = useState("idle");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    const form = e.currentTarget;
     setStatus("submitting");
 
-    const form = e.target;
-    const data = Object.fromEntries(new FormData(form).entries());
+    const formData = new FormData(form);
+    formData.append("access_key", ACCESS_KEY);
+    formData.append("subject", "New Website Enquiry - Decimal Automation");
+    formData.append("from_name", "Decimal Automation Website");
 
     try {
-      const response = await fetch(
-        "https://formsubmit.co/ajax/business@decimal-automation.com",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify(data),
-        },
-      );
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData,
+      });
 
-      if (response.ok) {
+      const result = await response.json();
+
+      if (response.ok && result.success) {
         setStatus("success");
         form.reset();
       } else {
+        console.error(result);
         setStatus("error");
       }
-    } catch {
+    } catch (error) {
+      console.error(error);
       setStatus("error");
     }
   };
+
   return (
     <main className="inner-page">
       <section className="inner-hero contact-page-hero">
@@ -92,18 +96,14 @@ export default function Contact() {
         </div>
 
         <form onSubmit={handleSubmit}>
-          {/* Email configuration */}
           <input
-            type="hidden"
-            name="_subject"
-            value="New Website Enquiry - Decimal Automation"
+            type="checkbox"
+            name="botcheck"
+            tabIndex="-1"
+            autoComplete="off"
+            style={{ display: "none" }}
           />
-          <input type="hidden" name="_template" value="table" />
-          <input type="hidden" name="_captcha" value="false" />
-          {/* Honeypot field to reduce spam */}
-          <input type="text" name="_honey" style={{ display: "none" }} />
 
-          {/* Form fields */}
           <label>
             Name
             <input type="text" name="name" required placeholder="Your name" />
@@ -144,15 +144,15 @@ export default function Contact() {
           </button>
 
           {status === "success" && (
-            <p style={{ color: "green", marginTop: "12px" }}>
-              Thank you! Your enquiry has been sent.
+            <p role="status" style={{ color: "green", marginTop: 12 }}>
+              Thank you! Your enquiry has been sent successfully.
             </p>
           )}
 
           {status === "error" && (
-            <p style={{ color: "red", marginTop: "12px" }}>
-              Something went wrong. Please email us directly at{" "}
-              business@decimal-automation.com.
+            <p role="alert" style={{ color: "red", marginTop: 12 }}>
+              Unable to send your enquiry. Please try again or email
+              business@decimal-automation.com directly.
             </p>
           )}
         </form>
